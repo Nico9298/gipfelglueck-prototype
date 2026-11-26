@@ -1,0 +1,1585 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Hiking boots | Gipfelglück</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f8f6;
+      --surface: #ffffff;
+      --surface-soft: #edf1ef;
+      --text: #172a32;
+      --muted: #5e6d72;
+      --line: #d8dfdc;
+      --slate: #1d3a46;
+      --slate-text: #ffffff;
+      --accent: #e8501c;
+      --accent-text: #ffffff;
+      --shadow: 0 10px 30px rgba(29, 58, 70, 0.09);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #10191d;
+        --surface: #172328;
+        --surface-soft: #213137;
+        --text: #f2f5f3;
+        --muted: #b4c0c2;
+        --line: #35474d;
+        --slate: #1f3f4c;
+        --slate-text: #ffffff;
+        --accent: #f26632;
+        --accent-text: #ffffff;
+        --shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Archivo", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    button, input, select { font: inherit; }
+
+    button, select, input[type="range"] { cursor: pointer; }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .shell {
+      width: min(100% - 32px, 1320px);
+      margin-inline: auto;
+    }
+
+    .site-header { padding: 22px 0 18px; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text);
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      color: var(--accent);
+    }
+
+    .breadcrumb {
+      margin: 22px 0 5px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.7rem);
+      line-height: 1.05;
+      letter-spacing: -0.055em;
+    }
+
+    .ai-panel {
+      padding: 22px;
+      border-radius: 24px;
+      background: var(--slate);
+      color: var(--slate-text);
+      box-shadow: var(--shadow);
+    }
+
+    .ai-label-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 7px;
+      font-weight: 700;
+    }
+
+    .ai-badge {
+      display: inline-grid;
+      min-width: 32px;
+      height: 25px;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+    }
+
+    .ai-note {
+      margin: 0 0 16px;
+      max-width: 680px;
+      opacity: 0.82;
+      font-size: 0.84rem;
+    }
+
+    .search-row { display: grid; gap: 9px; }
+
+    .search-row input {
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      padding: 0 15px;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    .primary,
+    .secondary,
+    .ghost,
+    .example-chip,
+    .answer-button,
+    .filter-chip,
+    .remove-suggestion,
+    .use-button {
+      min-height: 44px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .primary {
+      border: 0;
+      padding: 0 20px;
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .secondary {
+      border: 1px solid var(--line);
+      padding: 0 20px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .ghost {
+      border: 0;
+      padding: 0 8px;
+      background: transparent;
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .examples {
+      display: flex;
+      gap: 8px;
+      padding: 13px 0 0;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .example-chip {
+      flex: 0 0 auto;
+      border: 1px solid color-mix(in srgb, var(--slate-text) 38%, transparent);
+      padding: 0 14px;
+      background: transparent;
+      color: var(--slate-text);
+      white-space: nowrap;
+    }
+
+    .ai-reply {
+      margin-top: 14px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .ai-reply[hidden] { display: none; }
+
+    .reply-label {
+      margin: 0 0 7px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      overflow-wrap: anywhere;
+    }
+
+    .reply-message { margin: 0; }
+
+    .answer-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .answer-button {
+      border: 1px solid var(--line);
+      padding: 0 15px;
+      background: var(--surface-soft);
+      color: var(--text);
+      white-space: normal;
+      text-align: left;
+    }
+
+    .applied {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .applied[hidden] { display: none; }
+
+    .applied-title {
+      width: 100%;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      border: 0;
+      padding: 0 8px 0 15px;
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .chip-remove {
+      display: inline-grid;
+      width: 34px;
+      height: 34px;
+      margin-left: 4px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      font-size: 1.25rem;
+    }
+
+    .shop-layout { display: block; }
+
+    .filter-toggle {
+      display: flex;
+      width: 100%;
+      min-height: 48px;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 0 15px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .filter-toggle span:last-child { font-size: 1.25rem; }
+
+    .filters-panel {
+      display: grid;
+      gap: 20px;
+      margin-top: 10px;
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .filters-panel[hidden] { display: none; }
+
+    .filter-group { min-width: 0; }
+
+    .filter-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .filter-value { color: var(--accent); }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 28px;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+
+    .use-options { display: grid; gap: 7px; }
+
+    .use-button {
+      border: 1px solid var(--line);
+      padding: 0 12px;
+      background: var(--surface-soft);
+      color: var(--text);
+      text-align: left;
+    }
+
+    .use-button[aria-pressed="true"] {
+      border-color: var(--slate);
+      background: var(--slate);
+      color: var(--slate-text);
+    }
+
+    select {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    .results { min-width: 0; margin-top: 24px; }
+
+    .summary {
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .product-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+    }
+
+    .product-visual {
+      display: grid;
+      aspect-ratio: 1.18 / 1;
+      place-items: center;
+      background: var(--surface-soft);
+    }
+
+    .boot-icon {
+      width: 78%;
+      height: 68%;
+      color: var(--boot-color);
+      filter: drop-shadow(0 8px 7px rgba(0, 0, 0, 0.14));
+    }
+
+    .product-body { padding: 13px; }
+
+    .product-name {
+      min-height: 2.7em;
+      margin: 0 0 7px;
+      font-size: 0.92rem;
+      line-height: 1.28;
+      overflow-wrap: anywhere;
+    }
+
+    .product-price {
+      margin: 0 0 10px;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .product-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      min-height: 25px;
+      align-items: center;
+      border-radius: 999px;
+      padding: 3px 7px;
+      background: var(--surface-soft);
+    }
+
+    .zero-state {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .zero-state h2 { margin: 0 0 8px; font-size: 1.35rem; }
+    .zero-state p { margin: 0; color: var(--muted); }
+
+    .suggestions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 19px 0;
+    }
+
+    .remove-suggestion {
+      max-width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--line);
+      padding: 8px 15px;
+      background: var(--surface-soft);
+      color: var(--text);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-align: left;
+    }
+
+    .remove-suggestion.primary-suggestion {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .person-block {
+      display: grid;
+      gap: 15px;
+      margin: 44px 0 28px;
+      padding: 23px;
+      border-radius: 20px;
+      background: var(--slate);
+      color: var(--slate-text);
+    }
+
+    .person-block h2 { margin: 0 0 4px; font-size: 1.3rem; }
+    .person-block p { margin: 0; opacity: 0.82; }
+    .person-block .secondary { border-color: transparent; justify-self: start; }
+
+    footer {
+      padding: 0 0 30px;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    dialog {
+      width: min(92vw, 520px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 0;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    dialog::backdrop { background: rgba(8, 20, 25, 0.66); }
+
+    .dialog-body { padding: 24px; }
+    .dialog-body h2 { margin: 0 0 8px; }
+    .dialog-intro { margin: 0 0 18px; color: var(--muted); }
+
+    .handover-details {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 8px 14px;
+      margin: 0 0 20px;
+    }
+
+    .handover-details dt { color: var(--muted); font-size: 0.84rem; }
+    .handover-details dd { margin: 0; overflow-wrap: anywhere; font-weight: 600; }
+
+    .dialog-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    .handover-confirmation {
+      margin: 0 0 18px;
+      padding: 14px;
+      border-left: 4px solid var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Scroll hero: landscape melts into the boot, boot turns, shop follows */
+    .hero { position: relative; height: 280vh; background: var(--bg); }
+    .hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; perspective: 1400px; }
+    .hero-scene {
+      position: absolute; inset: 0;
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 130'%3E%3Cpath d='M39 13h60l6 45c2 15 14 27 29 31l29 8c9 2 14 10 13 19l-1 4H19c-9 0-16-7-16-16 0-7 5-13 12-15l24-6V13Z'/%3E%3Cpath d='M3 108h173v12c0 6-5 10-10 10H16c-7 0-13-5-13-12v-10Z'/%3E%3C/svg%3E");
+              mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 130'%3E%3Cpath d='M39 13h60l6 45c2 15 14 27 29 31l29 8c9 2 14 10 13 19l-1 4H19c-9 0-16-7-16-16 0-7 5-13 12-15l24-6V13Z'/%3E%3Cpath d='M3 108h173v12c0 6-5 10-10 10H16c-7 0-13-5-13-12v-10Z'/%3E%3C/svg%3E");
+      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+      -webkit-mask-position: 50% 50%; mask-position: 50% 50%;
+      -webkit-mask-size: calc(var(--boot-w) + (1 - var(--p1, 0)) * 9000vmax) auto;
+              mask-size: calc(var(--boot-w) + (1 - var(--p1, 0)) * 9000vmax) auto;
+      opacity: calc(1 - var(--p2, 0) * 0.9);
+      will-change: mask-size, opacity;
+    }
+    .hero-scene svg { width: 100%; height: 100%; display: block; transform: scale(calc(1.12 - var(--p1, 0) * 0.12)); }
+    .hero { --boot-w: min(72vw, 560px); }
+    .hero-copy {
+      position: absolute; inset: auto 0 0; z-index: 3;
+      padding: 0 max(16px, env(safe-area-inset-left, 0px)) 12vh;
+      color: #fff; text-align: left;
+      opacity: calc(1 - var(--p1, 0) * 2.4);
+      transform: translateY(calc(var(--p1, 0) * -80px));
+      filter: blur(calc(var(--p1, 0) * 10px));
+      pointer-events: auto;
+    }
+    .hero-copy .shell { width: min(100%, 1320px); }
+    .hero-eyebrow { margin: 0 0 12px; font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #ffd2bf; }
+    .hero-title { margin: 0; max-width: 13ch; font-size: clamp(2.5rem, 8vw, 6rem); line-height: .95; letter-spacing: -.055em; text-wrap: balance; }
+    .hero-sub { margin: 16px 0 24px; max-width: 42ch; font-size: clamp(1rem, 2vw, 1.2rem); opacity: .9; }
+    .hero-cta { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 10px 30px rgba(232,80,28,.45); }
+    .hero-scroll { margin-top: 26px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+    .hero-scroll::after { content: ""; display: block; width: 2px; height: 34px; margin-top: 8px; background: linear-gradient(#fff, transparent); animation: drip 1.6s ease-in-out infinite; }
+    @keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+    .hero-boot {
+      position: absolute; left: 50%; top: 50%; z-index: 2;
+      width: var(--boot-w); aspect-ratio: 180 / 130;
+      transform-style: preserve-3d;
+      transform: translate(-50%, -50%) translateY(calc(var(--p4, 0) * -18vh)) scale(calc(1 + sin(var(--p3, 0) * 3.1416) * .08 - var(--p4, 0) * .25)) rotateY(calc(var(--p3, 0) * 180deg));
+      opacity: var(--p2, 0);
+      filter: blur(calc((1 - var(--p2, 0)) * 8px)) drop-shadow(0 30px 30px rgba(29,58,70,.28));
+    }
+    .hero-boot svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .hero-boot .back { transform: rotateY(180deg); color: var(--slate); }
+    :root .hero-boot .back { color: #1d3a46; }
+    .hero-shadow { position: absolute; left: 50%; top: calc(50% + var(--boot-w) * .42); width: calc(var(--boot-w) * .8); height: 26px; border-radius: 50%; background: radial-gradient(rgba(29,58,70,.35), transparent 70%); transform: translateX(-50%) scaleX(calc(1 - sin(var(--p3, 0) * 3.1416) * .55)); opacity: calc(var(--p2, 0) * (1 - var(--p4, 0))); }
+    .hero-label { position: absolute; z-index: 3; padding: 8px 14px; border-radius: 999px; background: var(--surface); color: var(--text); font-size: .82rem; font-weight: 700; box-shadow: var(--shadow); opacity: calc(sin(var(--p3, 0) * 3.1416)); white-space: nowrap; }
+    .hero-label.l1 { left: 8%; top: 24%; } .hero-label.l2 { right: 8%; top: 32%; } .hero-label.l3 { left: 14%; bottom: 22%; }
+    .hero-outro { position: absolute; left: 0; right: 0; bottom: 9vh; z-index: 3; text-align: center; opacity: var(--p4, 0); transform: translateY(calc((1 - var(--p4, 0)) * 30px)); }
+    .hero-outro p { margin: 0 0 6px; color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .hero-outro h2 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.6rem); letter-spacing: -.04em; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero { height: auto; }
+      .hero-stage { position: relative; height: 80svh; }
+      .hero-scene { -webkit-mask-image: none; mask-image: none; opacity: 1; }
+      .hero-boot, .hero-shadow, .hero-label, .hero-outro { display: none; }
+    }
+
+    .product-card { transition: transform .2s ease, box-shadow .2s ease; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .product-visual { position: relative; aspect-ratio: 1 / 1; background: #f1efec; overflow: hidden; }
+    .product-photo { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .product-card:hover .product-photo { transform: scale(1.05); }
+    .photo-badge { position: absolute; left: 10px; top: 10px; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.92); color: #1d3a46; font-size: .7rem; font-weight: 700; letter-spacing: .02em; }
+    .product-card { border-color: transparent; box-shadow: 0 1px 2px rgba(29,58,70,.06); }
+    .product-name { min-height: 0; font-weight: 600; }
+    .product-price { font-size: 1.12rem; }
+    @media (min-width: 900px) {
+      .filters-panel[hidden] { display: grid !important; }
+    }
+
+    /* Photo hero overrides */
+    .hero { --boot-w: min(78vw, 640px); }
+    .hero-stage { background: var(--bg); }
+    .hero-scene {
+      -webkit-mask-image: url(img/hero-boot.png); mask-image: url(img/hero-boot.png);
+      -webkit-mask-size: calc(var(--boot-w) + (1 - var(--p1, 0)) * 12000vmax) auto;
+              mask-size: calc(var(--boot-w) + (1 - var(--p1, 0)) * 12000vmax) auto;
+    }
+    .hero-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,20,25,.15) 0%, rgba(10,20,25,0) 35%, rgba(10,20,25,.7) 100%); opacity: calc(1 - var(--p1, 0)); }
+    .hero-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; transform: scale(calc(1.1 - var(--p1, 0) * .1)); }
+    .hero-boot { aspect-ratio: 4 / 3; filter: blur(calc((1 - var(--p2, 0)) * 8px)) drop-shadow(0 28px 26px rgba(20,35,40,.22)); }
+    .hero-boot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .hero-boot .back { transform: rotateY(180deg); }
+    .hero-shadow { top: calc(50% + var(--boot-w) * .34); }
+    .hero-copy { text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+    .hero-cta { text-shadow: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-scene { -webkit-mask-image: none; mask-image: none; }
+      .hero-photo { transform: none; }
+    }
+
+    /* More AI help */
+    .ai-tools { display: grid; gap: 10px; margin-top: 14px; }
+    .ai-tool { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--text); text-align: left; transition: border-color .2s, transform .2s, box-shadow .2s; }
+    .ai-tool:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .ai-tool svg { flex: 0 0 40px; width: 40px; height: 40px; padding: 9px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+    .ai-tool-title { display: block; font-weight: 700; }
+    .ai-tool-text { display: block; color: var(--muted); font-size: .86rem; }
+    @media (min-width: 760px) { .ai-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .tool-dialog { width: min(94vw, 620px); max-height: 90vh; }
+    .tool-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .tool-head h2 { margin: 0; flex: 1; font-size: 1.35rem; }
+    .icon-close { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface-soft); color: var(--text); font-size: 1.4rem; }
+    .form-grid { display: grid; gap: 14px; margin-bottom: 16px; }
+    .form-grid label, .field-label, #tour-dialog > .dialog-body > label { display: block; margin: 0 0 6px; font-size: .86rem; font-weight: 700; }
+    .field-label { margin-top: 14px; }
+    @media (min-width: 520px) { .form-grid { grid-template-columns: 1fr 1fr; } .span-2 { grid-column: span 2; } }
+    textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; resize: vertical; }
+    .segmented { display: flex; flex-wrap: wrap; gap: 6px; }
+    .segmented label { margin: 0; }
+    .segmented input { position: absolute; opacity: 0; pointer-events: none; }
+    .segmented span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-soft); font-weight: 600; cursor: pointer; }
+    .segmented input:checked + span { background: var(--slate); border-color: var(--slate); color: var(--slate-text); }
+    .segmented input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .primary.wide { width: 100%; min-height: 50px; }
+    .tool-result { margin-top: 18px; padding: 18px; border-radius: 16px; background: var(--surface-soft); }
+    .tool-note { margin: 14px 0 0; color: var(--muted); font-size: .78rem; }
+    .size-big { font-size: 3.6rem; font-weight: 700; line-height: 1; letter-spacing: -.04em; }
+    .size-big span { margin-right: 8px; font-size: 1.1rem; color: var(--muted); letter-spacing: 0; }
+    .confidence { display: inline-block; margin: 10px 0; padding: 4px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+    .confidence.high { background: #dcefe1; color: #1f5a32; }
+    .confidence.mid { background: #fbeccc; color: #6b4a07; }
+    .reasons { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+    .tour-examples { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+    .mini-chip { min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font-size: .84rem; text-align: left; }
+    .thinking { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 600; }
+    .spinner { width: 18px; height: 18px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .tour-line { margin: 0; }
+    .mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .mini-card { overflow: hidden; border-radius: 12px; background: var(--surface); }
+    .mini-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #f1efec; }
+    .mini-card div { padding: 8px; font-size: .78rem; }
+    .mini-card strong, .mini-card span { display: block; }
+    .mini-card span { color: var(--muted); }
+    .gear { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 6px; }
+    .gear li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border-radius: 12px; background: var(--surface); }
+    .add-btn { min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); font-weight: 600; }
+    .drop-zone { display: grid; justify-items: center; gap: 6px; padding: 30px 18px; border: 2px dashed var(--line); border-radius: 18px; background: var(--surface-soft); text-align: center; cursor: pointer; transition: border-color .2s, background .2s; }
+    .drop-zone svg { width: 44px; height: 44px; color: var(--accent); }
+    .drop-zone span { color: var(--muted); font-size: .84rem; }
+    .drop-zone.over, .drop-zone:hover { border-color: var(--accent); }
+    .drop-zone:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .samples { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sample { display: grid; gap: 6px; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); font-weight: 600; font-size: .84rem; }
+    .sample img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: var(--surface-soft); }
+    .sample:hover { border-color: var(--accent); }
+    .photo-preview { display: block; width: 100%; max-height: 260px; object-fit: cover; border-radius: 16px; background: var(--surface-soft); }
+    .progress-wrap { margin-top: 14px; }
+    .progress { height: 8px; border-radius: 99px; background: var(--surface-soft); overflow: hidden; }
+    #progress-bar { height: 100%; width: 0; background: var(--accent); transition: width .35s ease; }
+    #progress-text { margin: 8px 0 0; font-weight: 600; }
+    .sim-label { display: inline-block; margin: 14px 0 0; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-size: .76rem; font-weight: 700; }
+    .verdict { margin: 14px 0 10px; }
+    #photo-result .dialog-actions { margin-top: 16px; }
+    .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 50; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 12px; background: #1d3a46; color: #fff; font-weight: 600; box-shadow: var(--shadow); }
+
+    @media (min-width: 560px) {
+      .search-row { grid-template-columns: 1fr auto; }
+      .product-grid { gap: 16px; }
+      .person-block { grid-template-columns: 1fr auto; align-items: center; }
+    }
+
+    @media (min-width: 720px) and (max-width: 899px) {
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 900px) {
+      .shell { width: min(100% - 64px, 1320px); }
+      .site-header { padding-top: 30px; }
+      .ai-panel { padding: 28px; }
+      .shop-layout {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+      }
+      .filter-toggle { display: none; }
+      .filters-panel,
+      .filters-panel[hidden] {
+        display: grid;
+        position: sticky;
+        top: 20px;
+        margin-top: 0;
+      }
+      .results { margin-top: 0; }
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .product-name { font-size: 1rem; }
+    }
+
+    @media (min-width: 1220px) {
+      .shop-layout { grid-template-columns: 250px minmax(0, 1fr); }
+      .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg class="visually-hidden" aria-hidden="true" width="0" height="0">
+    <symbol id="boot-symbol" viewBox="0 0 180 130">
+      <path fill="currentColor" d="M39 13h60l6 45c2 15 14 27 29 31l29 8c9 2 14 10 13 19l-1 4H19c-9 0-16-7-16-16 0-7 5-13 12-15l24-6V13Z"/>
+      <path fill="none" stroke="rgba(255,255,255,.72)" stroke-width="5" stroke-linecap="round" d="M54 34h45M55 48h46M57 62h46"/>
+      <path fill="rgba(0,0,0,.24)" d="M3 108h173v12c0 6-5 10-10 10H16c-7 0-13-5-13-12v-10Z"/>
+      <path fill="none" stroke="rgba(0,0,0,.28)" stroke-width="4" stroke-linecap="round" d="M27 121h18m17 0h18m17 0h18m17 0h18"/>
+    </symbol>
+  </svg>
+
+  <section class="hero" id="hero" aria-label="Intro">
+    <div class="hero-stage">
+      <div class="hero-scene" aria-hidden="true">
+        <img class="hero-photo" src="img/hero-landscape.jpg" alt="" width="2400" height="1350" fetchpriority="high" decoding="async">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" hidden>
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a46"/><stop offset=".55" stop-color="#c8765a"/><stop offset="1" stop-color="#f3b27a"/></linearGradient>
+            <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6f86"/><stop offset="1" stop-color="#8c7f8a"/></linearGradient>
+            <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4a5a"/><stop offset="1" stop-color="#3c5160"/></linearGradient>
+            <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2f37"/><stop offset="1" stop-color="#0f1c21"/></linearGradient>
+          </defs>
+          <rect width="1600" height="900" fill="url(#sky)"/>
+          <circle cx="1120" cy="470" r="90" fill="#ffd9a8" opacity=".9"/>
+          <path d="M0 620 L220 400 L330 470 L520 250 L700 450 L860 330 L1040 520 L1240 300 L1420 460 L1600 360 L1600 900 L0 900Z" fill="url(#far)"/>
+          <path d="M520 250 L470 310 L505 300 L540 330 L575 300 L600 330Z M1240 300 L1195 350 L1230 345 L1260 370 L1290 340Z" fill="#f4efe9" opacity=".9"/>
+          <path d="M0 720 L180 560 L300 620 L470 470 L640 640 L820 520 L1000 680 L1180 540 L1380 690 L1600 560 L1600 900 L0 900Z" fill="url(#mid)"/>
+          <path d="M0 900 L0 790 L260 700 L520 780 L800 690 L1100 790 L1400 720 L1600 780 L1600 900Z" fill="url(#near)"/>
+          <path d="M760 900 C 780 840, 860 800, 830 760 S 900 720, 880 700" fill="none" stroke="#e8501c" stroke-width="6" stroke-dasharray="14 12" opacity=".85"/>
+          <rect x="1010" y="655" width="40" height="26" fill="#e9ddd0"/><path d="M1002 658 L1030 636 L1058 658Z" fill="#b5452a"/>
+          <rect width="1600" height="900" fill="url(#sky)" opacity="0"/>
+        </svg>
+      </div>
+      <div class="hero-boot" aria-hidden="true">
+        <img class="front" src="img/hero-boot.png" alt="" width="1400" height="1050" fetchpriority="high">
+        <img class="back" src="img/hero-boot-medial.png" alt="" width="1400" height="1050">
+      </div>
+      <div class="hero-shadow" aria-hidden="true"></div>
+      <span class="hero-label l1" aria-hidden="true">Waterproof membrane</span>
+      <span class="hero-label l2" aria-hidden="true">560 g per boot</span>
+      <span class="hero-label l3" aria-hidden="true">Lugged Alpine sole</span>
+      <div class="hero-copy">
+        <div class="shell">
+          <p class="hero-eyebrow">Gipfelglück · Autumn collection</p>
+          <h2 class="hero-title">Every summit starts with the right step.</h2>
+          <p class="hero-sub">Hiking boots for day hikes, hut tours and the high Alps – just tell our AI what you're planning.</p>
+          <a class="hero-cta" href="#shop">Find your boot</a>
+          <p class="hero-scroll" aria-hidden="true">Scroll</p>
+        </div>
+      </div>
+      <div class="hero-outro" aria-hidden="true">
+        <p>The collection</p>
+        <h2>12 boots, picked for the Alps</h2>
+      </div>
+    </div>
+  </section>
+
+  <header class="site-header shell" id="shop">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path fill="currentColor" d="M2 27 12 9l4 7 5-11 9 22H2Zm14-5-4-7-6 10h20l-5-13-5 10Z"/>
+      </svg>
+      Gipfelglück
+    </div>
+    <p class="breadcrumb">Home / Footwear / Hiking boots</p>
+    <h1>Hiking boots</h1>
+  </header>
+
+  <main class="shell">
+    <section class="ai-panel" aria-labelledby="ai-input-label">
+      <div class="ai-label-row">
+        <span class="ai-badge">AI</span>
+        <label id="ai-input-label" for="ai-query">Describe what you are looking for</label>
+      </div>
+      <p class="ai-note">The AI turns your words into filters below. Check them – it can misread you.</p>
+      <form id="search-form" class="search-row">
+        <input id="ai-query" type="text" autocomplete="off" placeholder="For example: light boots for hut tours">
+        <button class="primary" type="submit">Search</button>
+      </form>
+      <div class="examples" aria-label="Example searches">
+        <button class="example-chip" type="button">Light boots for hut tours in autumn</button>
+        <button class="example-chip" type="button">Alpine boots under €150</button>
+        <button class="example-chip" type="button">Something for the Alps</button>
+      </div>
+    </section>
+
+    <section id="ai-reply" class="ai-reply" aria-live="polite" hidden>
+      <p id="reply-label" class="reply-label"></p>
+      <p id="reply-message" class="reply-message"></p>
+      <div id="answer-list" class="answer-list"></div>
+    </section>
+
+    <section class="ai-tools" aria-label="More AI help">
+      <button class="ai-tool" type="button" data-open="size-dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21l-4-4Zm4-2 1.5 1.5M10 12l1.5 1.5M13 9l1.5 1.5M16 6l1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><span class="ai-tool-title">Find my size</span><span class="ai-tool-text">Size advice based on the size you usually wear</span></span>
+      </button>
+      <button class="ai-tool" type="button" data-open="tour-dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 20 6-12 4 7 2-3 6 8H3Zm9-14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span><span class="ai-tool-title">Plan my tour</span><span class="ai-tool-text">Describe your tour, get boots and gear for it</span></span>
+      </button>
+      <button class="ai-tool" type="button" data-open="photo-dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4V7Zm8 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span><span class="ai-tool-title">Find a replacement</span><span class="ai-tool-text">Upload a photo of your old boot</span></span>
+      </button>
+    </section>
+
+    <section id="applied" class="applied" aria-label="Applied filters" hidden>
+      <span class="applied-title">Filtering by:</span>
+      <div id="chip-list" style="display: contents"></div>
+      <button id="clear-all" class="ghost" type="button">Clear all</button>
+    </section>
+
+    <div class="shop-layout">
+      <aside aria-label="Product filters">
+        <button id="filter-toggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters-panel">
+          <span>Classic filters</span><span aria-hidden="true">+</span>
+        </button>
+        <div id="filters-panel" class="filters-panel" hidden>
+          <div class="filter-group">
+            <div class="filter-heading"><label for="price-range">Max price</label><span id="price-value" class="filter-value">Any</span></div>
+            <input id="price-range" type="range" min="80" max="300" step="10" value="300">
+          </div>
+          <div class="filter-group">
+            <div class="filter-heading"><label for="weight-range">Max weight</label><span id="weight-value" class="filter-value">Any</span></div>
+            <input id="weight-range" type="range" min="350" max="950" step="10" value="950">
+          </div>
+          <div class="filter-group">
+            <div class="filter-heading"><span>Use case</span></div>
+            <div id="use-options" class="use-options">
+              <button class="use-button" type="button" data-use="day" aria-pressed="false">Day hikes</button>
+              <button class="use-button" type="button" data-use="hut" aria-pressed="false">Hut tours</button>
+              <button class="use-button" type="button" data-use="trek" aria-pressed="false">Trekking</button>
+              <button class="use-button" type="button" data-use="alpine" aria-pressed="false">Alpine</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-heading"><label for="membrane-select">Membrane</label></div>
+            <select id="membrane-select">
+              <option value="">Any</option>
+              <option value="waterproof">Waterproof</option>
+              <option value="none">Without membrane</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+
+      <section class="results" aria-label="Hiking boots results">
+        <p id="summary" class="summary"></p>
+        <div id="product-area"></div>
+      </section>
+    </div>
+
+    <section class="person-block">
+      <div>
+        <h2>Talk to a person</h2>
+        <p>Not sure which boot fits your plans? Lena can continue with your current search.</p>
+      </div>
+      <button class="secondary open-handover" type="button">Ask Lena</button>
+    </section>
+  </main>
+
+  <footer class="shell">Clickable prototype · fictional shop, mock data, scripted interpretation – no real language model.</footer>
+
+  <dialog id="handover-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-body">
+      <h2 id="dialog-title">Talk to Lena</h2>
+      <p class="dialog-intro">This is what will be handed over:</p>
+      <div id="handover-content"></div>
+      <div class="dialog-actions">
+        <button id="handover-button" class="primary" type="button">Hand over to Lena</button>
+        <button id="close-dialog" class="secondary" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="size-dialog" class="tool-dialog" aria-labelledby="size-title">
+    <div class="dialog-body">
+      <div class="tool-head"><span class="ai-badge">AI</span><h2 id="size-title">Find my size</h2><button class="icon-close" type="button" data-close aria-label="Close">×</button></div>
+      <p class="dialog-intro">Tell us what you usually wear. We compare it with how each boot fits.</p>
+      <div class="form-grid">
+        <div><label for="size-eu">Your usual size (EU)</label><select id="size-eu"></select></div>
+        <div><label for="size-brand">Shoes you usually wear</label>
+          <select id="size-brand">
+            <option value="0">Brand B – true to size</option>
+            <option value="0.5">Brand A – runs small</option>
+            <option value="-0.5">Brand C – runs large</option>
+            <option value="unsure">Not sure</option>
+          </select></div>
+        <div class="span-2"><span class="field-label" id="width-label">Foot width</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="width-label">
+            <label><input type="radio" name="size-width" value="narrow"><span>Narrow</span></label>
+            <label><input type="radio" name="size-width" value="normal" checked><span>Normal</span></label>
+            <label><input type="radio" name="size-width" value="wide"><span>Wide</span></label>
+          </div></div>
+        <div class="span-2"><label for="size-boot">For which boot?</label><select id="size-boot"></select></div>
+      </div>
+      <button id="size-run" class="primary wide" type="button">Get size advice</button>
+      <div id="size-result" class="tool-result" aria-live="polite" hidden></div>
+      <p class="tool-note">Prototype – based on mock fit data. Try boots on in store.</p>
+    </div>
+  </dialog>
+
+  <dialog id="tour-dialog" class="tool-dialog" aria-labelledby="tour-title">
+    <div class="dialog-body">
+      <div class="tool-head"><span class="ai-badge">AI</span><h2 id="tour-title">Plan my tour</h2><button class="icon-close" type="button" data-close aria-label="Close">×</button></div>
+      <label for="tour-text">Describe your tour</label>
+      <textarea id="tour-text" rows="3" placeholder="Where, how many days, which month?"></textarea>
+      <div class="tour-examples" aria-label="Example tours">
+        <button class="mini-chip" type="button">3 days hut to hut in the Dolomites in September</button>
+        <button class="mini-chip" type="button">Day hike in the Black Forest in summer</button>
+        <button class="mini-chip" type="button">Glacier crossing on the Grossglockner in July</button>
+      </div>
+      <button id="tour-run" class="primary wide" type="button">Plan my gear</button>
+      <div id="tour-result" class="tool-result" aria-live="polite" hidden></div>
+    </div>
+  </dialog>
+
+  <dialog id="photo-dialog" class="tool-dialog" aria-labelledby="photo-title">
+    <div class="dialog-body">
+      <div class="tool-head"><span class="ai-badge">AI</span><h2 id="photo-title">Find a replacement</h2><button class="icon-close" type="button" data-close aria-label="Close">×</button></div>
+      <div id="photo-start">
+        <label id="drop-zone" class="drop-zone" for="photo-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4V7Zm8 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <strong>Drop a photo of your old boot</strong>
+          <span>or click to choose a file · Your photo stays on this device.</span>
+        </label>
+        <input id="photo-input" class="visually-hidden" type="file" accept="image/*">
+        <p class="field-label">No photo at hand? Try a sample:</p>
+        <div class="samples">
+          <button class="sample" type="button" data-src="img/test-old-boot-mid.jpg" data-type="mid" data-cond="worn"><img src="img/test-old-boot-mid.jpg" alt="Worn mid-cut hiking boot on a wooden floor"><span>Worn mid boot</span></button>
+          <button class="sample" type="button" data-src="img/test-old-boot-low.jpg" data-type="low" data-cond="leak"><img src="img/test-old-boot-low.jpg" alt="Old wet low hiking shoe with a cracked upper"><span>Leaking low shoe</span></button>
+        </div>
+      </div>
+      <div id="photo-work" hidden>
+        <img id="photo-preview" class="photo-preview" alt="Your photo">
+        <div id="photo-progress" class="progress-wrap" aria-live="polite">
+          <div class="progress"><div id="progress-bar"></div></div>
+          <p id="progress-text">Detecting boot type…</p>
+        </div>
+        <div id="photo-result" hidden>
+          <p class="sim-label">Prototype: simulated analysis</p>
+          <p class="field-label" id="ptype-label">We think this is a… (correct us if needed)</p>
+          <div class="segmented" role="radiogroup" aria-labelledby="ptype-label" id="ptype">
+            <label><input type="radio" name="ptype" value="low"><span>Low</span></label>
+            <label><input type="radio" name="ptype" value="mid"><span>Mid</span></label>
+            <label><input type="radio" name="ptype" value="trek"><span>Trek</span></label>
+            <label><input type="radio" name="ptype" value="alpine"><span>Alpine</span></label>
+          </div>
+          <p class="field-label" id="pcond-label">Condition</p>
+          <div class="segmented" role="radiogroup" aria-labelledby="pcond-label" id="pcond">
+            <label><input type="radio" name="pcond" value="light"><span>Light wear</span></label>
+            <label><input type="radio" name="pcond" value="worn"><span>Worn sole</span></label>
+            <label><input type="radio" name="pcond" value="leak"><span>Leaking</span></label>
+          </div>
+          <p id="photo-verdict" class="verdict"></p>
+          <div id="photo-boots" class="mini-grid"></div>
+          <div class="dialog-actions">
+            <button id="photo-apply" class="primary" type="button">Show similar boots in the list</button>
+            <button id="photo-again" class="secondary" type="button">Try another photo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // Mock catalogue
+      const products = [
+        { name: "Kammweg Mid WP", price: 169.95, weight: 590, use: "hut", membrane: "waterproof", color: "#b45c35" },
+        { name: "Talwanderer Low", price: 99.95, weight: 420, use: "day", membrane: "none", color: "#66806e" },
+        { name: "Talwanderer Low WP", price: 119.95, weight: 450, use: "day", membrane: "waterproof", color: "#3f7180" },
+        { name: "Almrausch Mid WP", price: 139.95, weight: 560, use: "hut", membrane: "waterproof", color: "#a24b42" },
+        { name: "Hüttenzauber Mid WP", price: 159.95, weight: 620, use: "hut", membrane: "waterproof", color: "#896142" },
+        { name: "Grattour Light", price: 149.95, weight: 540, use: "hut", membrane: "none", color: "#6e7451" },
+        { name: "Sommerpfad Vent", price: 89.95, weight: 380, use: "day", membrane: "none", color: "#bd7443" },
+        { name: "Fernweh Trek WP", price: 209.95, weight: 760, use: "trek", membrane: "waterproof", color: "#485e76" },
+        { name: "Weitblick Trek WP", price: 189.95, weight: 710, use: "trek", membrane: "waterproof", color: "#7b535b" },
+        { name: "Gratwandler Pro", price: 229.95, weight: 780, use: "alpine", membrane: "waterproof", color: "#3f5961" },
+        { name: "Firnspur Alpine", price: 279.95, weight: 890, use: "alpine", membrane: "waterproof", color: "#596270" },
+        { name: "Steinbock Leather", price: 199.95, weight: 820, use: "trek", membrane: "none", color: "#765238" }
+      ];
+
+      const useLabels = { day: "Day hikes", hut: "Hut tours", trek: "Trekking", alpine: "Alpine" };
+      const filterOrder = ["price", "weight", "use", "membrane"];
+      const state = { price: null, weight: null, use: null, membrane: null };
+      let lastQuery = "";
+      let lastOpener = null;
+
+      // Cached interface elements
+      const queryInput = document.querySelector("#ai-query");
+      const reply = document.querySelector("#ai-reply");
+      const replyLabel = document.querySelector("#reply-label");
+      const replyMessage = document.querySelector("#reply-message");
+      const answerList = document.querySelector("#answer-list");
+      const applied = document.querySelector("#applied");
+      const chipList = document.querySelector("#chip-list");
+      const priceRange = document.querySelector("#price-range");
+      const weightRange = document.querySelector("#weight-range");
+      const priceValue = document.querySelector("#price-value");
+      const weightValue = document.querySelector("#weight-value");
+      const membraneSelect = document.querySelector("#membrane-select");
+      const summary = document.querySelector("#summary");
+      const productArea = document.querySelector("#product-area");
+      const filterToggle = document.querySelector("#filter-toggle");
+      const filtersPanel = document.querySelector("#filters-panel");
+      const dialog = document.querySelector("#handover-dialog");
+      const handoverContent = document.querySelector("#handover-content");
+      const handoverButton = document.querySelector("#handover-button");
+
+      const activeKeys = () => filterOrder.filter(key => state[key] !== null);
+
+      const labelFor = key => {
+        if (key === "price") return `Under €${state.price}`;
+        if (key === "weight") return `Max ${state.weight} g`;
+        if (key === "use") return useLabels[state.use];
+        return state.membrane === "waterproof" ? "Waterproof" : "Without membrane";
+      };
+
+      const summaryLabelFor = key => {
+        if (key === "price") return `under €${state.price}`;
+        if (key === "weight") return `max ${state.weight} g`;
+        if (key === "use") return useLabels[state.use].toLowerCase();
+        return state.membrane === "waterproof" ? "waterproof" : "without membrane";
+      };
+
+      const matches = (product, ignoredKey = null) => (
+        (ignoredKey === "price" || state.price === null || product.price <= state.price) &&
+        (ignoredKey === "weight" || state.weight === null || product.weight <= state.weight) &&
+        (ignoredKey === "use" || state.use === null || product.use === state.use) &&
+        (ignoredKey === "membrane" || state.membrane === null || product.membrane === state.membrane)
+      );
+
+      const makeButton = (text, className, onClick) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = className;
+        button.textContent = text;
+        button.addEventListener("click", onClick);
+        return button;
+      };
+
+      // Scripted language parser
+      function parseQuery(rawQuery) {
+        const query = rawQuery.toLowerCase().replace(/,/g, ".");
+        const next = { price: null, weight: null, use: null, membrane: null };
+
+        const prefixedPrice = query.match(/(?:under|below|max|up to|less than|unter|bis)\s*(?:€\s*)?(\d+(?:\.\d+)?)/);
+        const currencyPrice = query.match(/€\s*(\d+(?:\.\d+)?)/) || query.match(/(\d+(?:\.\d+)?)\s*(?:€|euro\b)/);
+        const priceMatch = prefixedPrice || currencyPrice;
+        if (priceMatch) {
+          const rounded = Math.round(Number(priceMatch[1]) / 10) * 10;
+          const value = Math.max(80, Math.min(300, rounded));
+          next.price = value === 300 ? null : value;
+        } else if (/\b(?:cheap|budget|günstig)\b/.test(query)) {
+          next.price = 130;
+        }
+
+        const weightMatch = query.match(/(\d+(?:\.\d+)?)\s*(?:g\b|grams?\b)/);
+        if (weightMatch) {
+          const value = Math.max(350, Math.min(950, Math.round(Number(weightMatch[1]))));
+          next.weight = value === 950 ? null : value;
+        } else if (/\b(?:light|leicht|lightweight)\b/.test(query)) {
+          next.weight = 650;
+        }
+
+        const useRules = [
+          ["alpine", /\b(?:glacier|via ferrata|klettersteig|crampon|alpine|hochtour)\b/],
+          ["trek", /\b(?:trek|multi-day|several days|week|mehrtägig)\b/],
+          ["hut", /\b(?:hut|hütte)\b/],
+          ["day", /\b(?:day hike|walk|tageswanderung|spaziergang)\b/]
+        ];
+        const matchedUse = useRules.find(([, pattern]) => pattern.test(query));
+        if (matchedUse) next.use = matchedUse[0];
+
+        if (/\b(?:waterproof|rain|wet|autumn|fall|winter|snow|wasserdicht|regen|herbst|nass)\b/.test(query)) {
+          next.membrane = "waterproof";
+        } else if (/\b(?:summer|hot|breathable|sommer|warm)\b/.test(query)) {
+          next.membrane = "none";
+        }
+
+        const parsedCount = filterOrder.filter(key => next[key] !== null).length;
+        const ambiguous = /\b(?:mountains?|alps|berge|tour|hiking|wandern)\b/.test(query);
+        return { next, parsedCount, needsFollowUp: !next.use && (ambiguous || parsedCount === 0) };
+      }
+
+      function showInterpretation(query, parsedCount, needsFollowUp) {
+        reply.hidden = false;
+        replyLabel.textContent = `AI · interpreting “${query}”`;
+        answerList.replaceChildren();
+
+        if (needsFollowUp) {
+          replyMessage.textContent = parsedCount
+            ? `I've set ${parsedCount} ${parsedCount === 1 ? "filter" : "filters"}. One question: What will you mainly use the boots for?`
+            : "What will you mainly use the boots for?";
+          const answers = [
+            ["Day hikes", "day"],
+            ["Hut to hut, 2–3 days", "hut"],
+            ["Trekking with heavy pack", "trek"],
+            ["Alpine, glacier or via ferrata", "alpine"]
+          ];
+          answers.forEach(([text, use]) => {
+            answerList.append(makeButton(text, "answer-button", () => {
+              state.use = use;
+              replyMessage.textContent = `Got it – I've added “${useLabels[use]}”. Tap × if that's wrong.`;
+              answerList.replaceChildren();
+              render();
+            }));
+          });
+        } else {
+          replyMessage.textContent = `I've turned this into ${parsedCount} ${parsedCount === 1 ? "filter" : "filters"}. Tap × on anything I got wrong – or adjust the filters directly.`;
+        }
+      }
+
+      function runSearch(rawQuery) {
+        const query = rawQuery.trim();
+        lastQuery = query;
+        const parsed = parseQuery(query);
+        Object.assign(state, parsed.next);
+        showInterpretation(query, parsed.parsedCount, parsed.needsFollowUp);
+        render();
+      }
+
+      // Shared state renderer
+      function render() {
+        const keys = activeKeys();
+        const results = products.filter(product => matches(product));
+
+        chipList.replaceChildren();
+        keys.forEach(key => {
+          const chip = document.createElement("span");
+          chip.className = "filter-chip";
+          chip.append(document.createTextNode(labelFor(key)));
+          const remove = makeButton("×", "chip-remove", () => {
+            state[key] = null;
+            render();
+          });
+          remove.setAttribute("aria-label", `Remove ${labelFor(key)}`);
+          chip.append(remove);
+          chipList.append(chip);
+        });
+        applied.hidden = keys.length === 0;
+
+        priceRange.value = state.price === null ? "300" : String(state.price);
+        weightRange.value = state.weight === null ? "950" : String(state.weight);
+        priceValue.textContent = state.price === null ? "Any" : `€${state.price}`;
+        weightValue.textContent = state.weight === null ? "Any" : `${state.weight} g`;
+        membraneSelect.value = state.membrane || "";
+        document.querySelectorAll(".use-button").forEach(button => {
+          button.setAttribute("aria-pressed", String(button.dataset.use === state.use));
+        });
+
+        if (keys.length === 0) {
+          summary.textContent = "All 12 boots";
+        } else {
+          const noun = results.length === 1 ? "boot" : "boots";
+          summary.textContent = `12 → ${results.length} ${noun}, because: ${keys.map(summaryLabelFor).join(" · ")}`;
+        }
+
+        productArea.replaceChildren();
+        if (results.length) renderProducts(results);
+        else renderZeroState(keys);
+      }
+
+      function renderProducts(results) {
+        const grid = document.createElement("div");
+        grid.className = "product-grid";
+        results.forEach(product => {
+          const card = document.createElement("article");
+          card.className = "product-card";
+
+          const visual = document.createElement("div");
+          visual.className = "product-visual";
+          const photo = document.createElement("img");
+          photo.className = "product-photo";
+          photo.src = `img/p${String(products.indexOf(product) + 1).padStart(2, "0")}.jpg`;
+          photo.alt = `${product.name} hiking boot, side view`;
+          photo.width = 800;
+          photo.height = 800;
+          photo.loading = "lazy";
+          photo.decoding = "async";
+          visual.append(photo);
+          if (product.membrane === "waterproof") {
+            const badge = document.createElement("span");
+            badge.className = "photo-badge";
+            badge.textContent = "Waterproof";
+            visual.append(badge);
+          }
+
+          const body = document.createElement("div");
+          body.className = "product-body";
+          const name = document.createElement("h2");
+          name.className = "product-name";
+          name.textContent = product.name;
+          const price = document.createElement("p");
+          price.className = "product-price";
+          price.textContent = `€${product.price.toFixed(2)}`;
+          const meta = document.createElement("p");
+          meta.className = "product-meta";
+          [
+            `${product.weight} g / boot`,
+            product.membrane === "waterproof" ? "Waterproof" : "No membrane",
+            useLabels[product.use]
+          ].forEach(text => {
+            const tag = document.createElement("span");
+            tag.className = "meta-tag";
+            tag.textContent = text;
+            meta.append(tag);
+          });
+          body.append(name, price, meta);
+          card.append(visual, body);
+          grid.append(card);
+        });
+        productArea.append(grid);
+      }
+
+      function renderZeroState(keys) {
+        const zero = document.createElement("div");
+        zero.className = "zero-state";
+        const title = document.createElement("h2");
+        title.textContent = "No boot matches all of this";
+        const copy = document.createElement("p");
+        copy.textContent = "Try removing one filter, or ask a person for help.";
+        const suggestions = document.createElement("div");
+        suggestions.className = "suggestions";
+
+        keys.map(key => ({
+          key,
+          count: products.filter(product => matches(product, key)).length,
+          label: labelFor(key)
+        })).sort((a, b) => b.count - a.count).forEach((suggestion, index) => {
+          const button = makeButton(
+            `Remove “${suggestion.label}” → ${suggestion.count} ${suggestion.count === 1 ? "boot" : "boots"}`,
+            `remove-suggestion${index === 0 ? " primary-suggestion" : ""}`,
+            () => {
+              state[suggestion.key] = null;
+              render();
+            }
+          );
+          suggestions.append(button);
+        });
+
+        const ask = makeButton("Ask a person", "secondary", event => openHandover(event.currentTarget));
+        zero.append(title, copy, suggestions, ask);
+        productArea.append(zero);
+      }
+
+      // Human hand-over dialog
+      function openHandover(opener) {
+        lastOpener = opener;
+        const results = products.filter(product => matches(product));
+        const labels = activeKeys().map(labelFor);
+        handoverContent.replaceChildren();
+        const details = document.createElement("dl");
+        details.className = "handover-details";
+        [["Search", lastQuery || "No search text"], ["Filters", labels.length ? labels.join(" · ") : "No active filters"], ["Results", `${results.length} ${results.length === 1 ? "boot" : "boots"}`]].forEach(([term, value]) => {
+          const dt = document.createElement("dt");
+          const dd = document.createElement("dd");
+          dt.textContent = term;
+          dd.textContent = value;
+          details.append(dt, dd);
+        });
+        handoverContent.append(details);
+        handoverButton.hidden = false;
+        dialog.showModal();
+      }
+
+      handoverButton.addEventListener("click", () => {
+        const confirmation = document.createElement("p");
+        confirmation.className = "handover-confirmation";
+        confirmation.textContent = "Lena has your search and will reply here in about 2 minutes. (Prototype – no real chat.)";
+        handoverContent.replaceChildren(confirmation);
+        handoverButton.hidden = true;
+        document.querySelector("#close-dialog").focus();
+      });
+
+      document.querySelector("#close-dialog").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("close", () => {
+        if (lastOpener && document.contains(lastOpener)) lastOpener.focus();
+      });
+
+      // Controls and events
+      document.querySelector("#search-form").addEventListener("submit", event => {
+        event.preventDefault();
+        runSearch(queryInput.value);
+      });
+
+      document.querySelectorAll(".example-chip").forEach(button => {
+        button.addEventListener("click", () => {
+          queryInput.value = button.textContent;
+          runSearch(button.textContent);
+        });
+      });
+
+      document.querySelector("#clear-all").addEventListener("click", () => {
+        filterOrder.forEach(key => { state[key] = null; });
+        render();
+      });
+
+      priceRange.addEventListener("input", () => {
+        state.price = priceRange.value === "300" ? null : Number(priceRange.value);
+        render();
+      });
+
+      weightRange.addEventListener("input", () => {
+        state.weight = weightRange.value === "950" ? null : Number(weightRange.value);
+        render();
+      });
+
+      document.querySelectorAll(".use-button").forEach(button => {
+        button.addEventListener("click", () => {
+          state.use = state.use === button.dataset.use ? null : button.dataset.use;
+          render();
+        });
+      });
+
+      membraneSelect.addEventListener("change", () => {
+        state.membrane = membraneSelect.value || null;
+        render();
+      });
+
+      filterToggle.addEventListener("click", () => {
+        const willOpen = filtersPanel.hidden;
+        filtersPanel.hidden = !willOpen;
+        filterToggle.setAttribute("aria-expanded", String(willOpen));
+        filterToggle.lastElementChild.textContent = willOpen ? "−" : "+";
+      });
+
+      document.querySelectorAll(".open-handover").forEach(button => {
+        button.addEventListener("click", () => openHandover(button));
+      });
+
+      render();
+
+      // ---------- More AI help: shared helpers ----------
+      const fit = ["true","large","true","true","small","true","large","true","true","small","small","small"];
+      const width = ["normal","wide","wide","narrow","normal","narrow","normal","wide","normal","narrow","normal","wide"];
+      const imgOf = p => `img/p${String(products.indexOf(p) + 1).padStart(2, "0")}.jpg`;
+      const euro = n => `€${n.toFixed(2)}`;
+      const toast = document.querySelector("#toast");
+      let toastTimer;
+      const showToast = text => {
+        toast.textContent = text; toast.hidden = false;
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+      };
+      const miniCards = list => list.map(p => `
+        <div class="mini-card"><img src="${imgOf(p)}" alt="" width="800" height="800"><div><strong>${p.name}</strong><span>${euro(p.price)} · ${p.weight} g</span></div></div>`).join("");
+      const pick = (crit, n = 3) => {
+        let list = products.filter(p => (!crit.use || p.use === crit.use) && (!crit.membrane || p.membrane === crit.membrane));
+        if (list.length < 1) list = products.filter(p => !crit.use || p.use === crit.use);
+        return list.sort((a, b) => a.price - b.price).slice(0, n);
+      };
+      const applyToList = (next, label, message) => {
+        Object.assign(state, { price: null, weight: null, use: null, membrane: null }, next);
+        lastQuery = label;
+        reply.hidden = false;
+        replyLabel.textContent = `AI · ${label}`;
+        replyMessage.textContent = message;
+        answerList.replaceChildren();
+        render();
+        document.querySelector("#summary").scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      let toolOpener = null;
+      document.querySelectorAll("[data-open]").forEach(btn => btn.addEventListener("click", () => {
+        toolOpener = btn;
+        document.getElementById(btn.dataset.open).showModal();
+      }));
+      document.querySelectorAll(".tool-dialog").forEach(d => {
+        d.addEventListener("close", () => { if (toolOpener) toolOpener.focus(); });
+        d.addEventListener("click", e => { if (e.target === d) d.close(); });
+      });
+      document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
+
+      // ---------- B1 Size advisor ----------
+      const sizeEu = document.querySelector("#size-eu");
+      for (let s = 36; s <= 48; s += 0.5) sizeEu.add(new Option(String(s), String(s), false, s === 42));
+      const sizeBoot = document.querySelector("#size-boot");
+      sizeBoot.add(new Option("Any boot from this list", ""));
+      products.forEach((p, i) => sizeBoot.add(new Option(p.name, String(i))));
+      document.querySelector("#size-run").addEventListener("click", () => {
+        const base = Number(sizeEu.value);
+        const brandRaw = document.querySelector("#size-brand").value;
+        const brandAdj = brandRaw === "unsure" ? 0 : Number(brandRaw);
+        const w = document.querySelector("input[name=size-width]:checked").value;
+        const idx = sizeBoot.value;
+        const boot = idx === "" ? null : products[Number(idx)];
+        const bootFit = boot ? fit[Number(idx)] : "true";
+        const bootAdj = bootFit === "small" ? 0.5 : bootFit === "large" ? -0.5 : 0;
+        const rec = Math.min(48, Math.max(36, base + brandAdj + bootAdj));
+        const reasons = [];
+        if (brandAdj > 0) reasons.push("Your usual brand runs small, so your real size is a little bigger.");
+        if (brandAdj < 0) reasons.push("Your usual brand runs large, so your real size is a little smaller.");
+        if (brandRaw === "unsure") reasons.push("Without your usual brand we can't correct for it – try both sizes in store.");
+        if (boot) reasons.push(bootFit === "small" ? `${boot.name} runs small – go half a size up.` : bootFit === "large" ? `${boot.name} runs large – go half a size down.` : `${boot.name} is true to size.`);
+        reasons.push("Hiking boots need about a thumb's width in front of your toes for descents.");
+        const widthFits = products.filter((p, i) => width[i] === w).map(p => p.name);
+        if (w !== "normal") reasons.push(`${w === "wide" ? "Wide" : "Narrow"} feet: ${widthFits.slice(0, 3).join(", ")} have a ${w === "wide" ? "roomier" : "slimmer"} last.`);
+        if (boot && w !== "normal" && width[Number(idx)] !== w) reasons.push(`Heads-up: ${boot.name} has a ${width[Number(idx)]} last.`);
+        const out = document.querySelector("#size-result");
+        out.hidden = false;
+        out.innerHTML = `
+          <div class="size-big"><span>EU</span>${String(rec).replace(".5", "½")}</div>
+          <p class="confidence ${brandRaw === "unsure" ? "mid" : "high"}">Confidence: ${brandRaw === "unsure" ? "Medium" : "High"}</p>
+          <ul class="reasons">${reasons.map(r => `<li>${r}</li>`).join("")}</ul>`;
+      });
+
+      // ---------- B2 Tour planner ----------
+      const tourText = document.querySelector("#tour-text");
+      document.querySelectorAll("#tour-dialog .mini-chip").forEach(c => c.addEventListener("click", () => { tourText.value = c.textContent; runTour(); }));
+      document.querySelector("#tour-run").addEventListener("click", runTour);
+      function runTour() {
+        const text = tourText.value.trim();
+        const out = document.querySelector("#tour-result");
+        out.hidden = false;
+        if (!text) { out.innerHTML = `<p class="verdict">Describe your tour first – for example where you go and for how many days.</p>`; tourText.focus(); return; }
+        out.innerHTML = `<p class="thinking"><span class="spinner"></span>Interpreting your tour…</p>`;
+        setTimeout(() => {
+          const q = text.toLowerCase();
+          const { next } = parseQuery(text);
+          const daysM = q.match(/(\d+)\s*(?:days?|tage?n?|nights?)/);
+          const days = daysM ? Number(daysM[1]) : (/day hike|tageswanderung/.test(q) ? 1 : null);
+          let season = null;
+          if (/september|october|november|autumn|fall|herbst|oktober/.test(q)) season = "autumn";
+          else if (/june|july|august|summer|sommer|juli|juni/.test(q)) season = "summer";
+          else if (/december|january|february|winter|snow/.test(q)) season = "winter";
+          else if (/march|april|may|spring|frühling/.test(q)) season = "spring";
+          if (!next.use) next.use = days >= 4 ? "trek" : days >= 2 ? "hut" : days === 1 ? "day" : null;
+          if (/dolomit|hut to hut|hütte/.test(q) && !next.use) next.use = "hut";
+          if (season === "autumn" || season === "winter" || season === "spring") next.membrane = "waterproof";
+          if (season === "summer" && !next.membrane) next.membrane = "none";
+          if (next.use === "alpine") next.membrane = "waterproof";
+          const boots = pick(next);
+          const parts = [next.use ? useLabels[next.use] : "Hiking", days ? `${days} ${days === 1 ? "day" : "days"}` : null, season].filter(Boolean);
+          const why = next.use === "alpine" ? "stiff, crampon-ready and waterproof" : next.membrane === "waterproof" ? "waterproof recommended" : next.membrane === "none" ? "breathable, no membrane needed" : "versatile";
+          const gear = [["Merino hiking socks", 19.95]];
+          if (next.membrane === "waterproof") gear.push(["Waterproofing spray", 12.95]);
+          if (next.use === "alpine" || season === "winter") gear.push(["Gaiters", 34.95]);
+          if ((days || 0) >= 2) gear.push(["Lightweight insoles", 24.95]);
+          if (next.use === "alpine") gear.push(["Strap-on crampons C2", 129.95]);
+          out.innerHTML = `
+            <p class="tour-line"><strong>Your tour:</strong> ${parts.join(" · ")} → ${why}</p>
+            <p class="field-label">Best boots for it</p>
+            <div class="mini-grid">${miniCards(boots)}</div>
+            <p class="field-label">Also pack</p>
+            <ul class="gear">${gear.map(([n, p]) => `<li><span>${n}</span><span>${euro(p)}</span><button class="add-btn" type="button">Add</button></li>`).join("")}</ul>
+            <button id="tour-apply" class="primary wide" type="button">Show these boots in the list</button>`;
+          out.querySelectorAll(".add-btn").forEach(b => b.addEventListener("click", () => showToast("Prototype – no cart. Nothing was added.")));
+          out.querySelector("#tour-apply").addEventListener("click", () => {
+            const filt = { use: next.use, membrane: next.membrane };
+            document.querySelector("#tour-dialog").close();
+            applyToList(filt, `from your tour plan “${text}”`, `I've set ${Object.values(filt).filter(Boolean).length} filters from your tour. Tap × on anything I got wrong.`);
+          });
+        }, 650);
+      }
+
+      // ---------- B3 Photo of your old boot ----------
+      const photoInput = document.querySelector("#photo-input");
+      const dropZone = document.querySelector("#drop-zone");
+      const startBox = document.querySelector("#photo-start");
+      const workBox = document.querySelector("#photo-work");
+      const preview = document.querySelector("#photo-preview");
+      const progress = document.querySelector("#photo-progress");
+      const bar = document.querySelector("#progress-bar");
+      const progressText = document.querySelector("#progress-text");
+      const photoResult = document.querySelector("#photo-result");
+      let objectUrl = null, analysisTimer = null;
+      const typeToUse = { low: "day", mid: "hut", trek: "trek", alpine: "alpine" };
+      function analyse(src, guessType, guessCond) {
+        startBox.hidden = true; workBox.hidden = false; photoResult.hidden = true; progress.hidden = false;
+        preview.src = src;
+        const steps = ["Detecting boot type…", "Checking sole wear…", "Looking for leaks and cracks…", "Matching similar boots…"];
+        let i = 0; bar.style.width = "0%"; progressText.textContent = steps[0];
+        clearInterval(analysisTimer);
+        analysisTimer = setInterval(() => {
+          i++; bar.style.width = `${Math.min(100, i * 25)}%`;
+          if (i < steps.length) progressText.textContent = steps[i];
+          else {
+            clearInterval(analysisTimer); progress.hidden = true; photoResult.hidden = false;
+            document.querySelector(`input[name=ptype][value=${guessType}]`).checked = true;
+            document.querySelector(`input[name=pcond][value=${guessCond}]`).checked = true;
+            updatePhoto();
+          }
+        }, 380);
+      }
+      function photoCriteria() {
+        const t = document.querySelector("input[name=ptype]:checked").value;
+        const c = document.querySelector("input[name=pcond]:checked").value;
+        return { t, c, crit: { use: typeToUse[t], membrane: c === "leak" ? "waterproof" : null } };
+      }
+      function updatePhoto() {
+        const { t, c, crit } = photoCriteria();
+        const verdicts = {
+          light: "Your boot still has some life left – but here are upgrades of the same type.",
+          worn: "The lugs are worn down, so grip on wet rock is reduced. Time for a new pair of the same type.",
+          leak: "The upper is letting water in. We suggest a waterproof boot of the same type."
+        };
+        document.querySelector("#photo-verdict").textContent = `${t[0].toUpperCase() + t.slice(1)} boot · ${verdicts[c]}`;
+        document.querySelector("#photo-boots").innerHTML = miniCards(pick(crit));
+      }
+      document.querySelectorAll("input[name=ptype], input[name=pcond]").forEach(r => r.addEventListener("change", updatePhoto));
+      const handleFile = file => {
+        if (!file || !file.type.startsWith("image/")) { showToast("Please choose an image file (JPG, PNG or HEIC)."); return; }
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = URL.createObjectURL(file);
+        analyse(objectUrl, "mid", "worn");
+      };
+      photoInput.addEventListener("change", () => handleFile(photoInput.files[0]));
+      ["dragenter", "dragover"].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add("over"); }));
+      ["dragleave", "drop"].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove("over"); }));
+      dropZone.addEventListener("drop", e => handleFile(e.dataTransfer.files[0]));
+      dropZone.tabIndex = 0;
+      dropZone.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); photoInput.click(); } });
+      document.querySelectorAll(".sample").forEach(s => s.addEventListener("click", () => analyse(s.dataset.src, s.dataset.type, s.dataset.cond)));
+      document.querySelector("#photo-again").addEventListener("click", () => {
+        clearInterval(analysisTimer); photoInput.value = ""; workBox.hidden = true; startBox.hidden = false;
+      });
+      document.querySelector("#photo-apply").addEventListener("click", () => {
+        const { t, crit } = photoCriteria();
+        document.querySelector("#photo-dialog").close();
+        applyToList(crit, "from your photo (simulated analysis)", `I've set filters for a ${t} boot${crit.membrane ? " with a waterproof membrane" : ""}. Tap × if that's wrong.`);
+      });
+
+      // Scroll hero progress: one value drives all CSS phases
+      const hero = document.querySelector("#hero");
+      const clamp01 = v => Math.max(0, Math.min(1, v));
+      let ticking = false;
+      const updateHero = () => {
+        ticking = false;
+        const rect = hero.getBoundingClientRect();
+        const range = rect.height - window.innerHeight;
+        const p = range > 0 ? clamp01(-rect.top / range) : 0;
+        hero.style.setProperty("--p1", clamp01((p - 0.03) / 0.42).toFixed(4));
+        hero.style.setProperty("--p2", clamp01((p - 0.36) / 0.14).toFixed(4));
+        hero.style.setProperty("--p3", clamp01((p - 0.5) / 0.32).toFixed(4));
+        hero.style.setProperty("--p4", clamp01((p - 0.84) / 0.14).toFixed(4));
+      };
+      window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(updateHero); } }, { passive: true });
+      window.addEventListener("resize", updateHero);
+      updateHero();
+    })();
+  </script>
+</body>
+</html>
