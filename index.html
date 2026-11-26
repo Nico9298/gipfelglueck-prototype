@@ -687,6 +687,10 @@
     .sim-label { display: inline-block; margin: 14px 0 0; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-size: .76rem; font-weight: 700; }
     .verdict { margin: 14px 0 10px; }
     #photo-result .dialog-actions { margin-top: 16px; }
+    [hidden] { display: none !important; }
+    .segmented label { position: relative; }
+    .tool-dialog { overflow-x: hidden; }
+    .tool-dialog .dialog-body > * { min-width: 0; }
     .sample-col { display: grid; gap: 6px; min-width: 0; }
     .dl-link { color: var(--accent); font-size: .8rem; font-weight: 600; text-align: center; }
     .mini-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1572,8 +1576,9 @@
               <ul class="reasons">${reasons.map(r => `<li>${r}</li>`).join("")}</ul>
             </div>
           </div>`;
-        document.querySelector("#photo-boots").innerHTML = miniCards(list.slice(1));
-        document.querySelector("#photo-boots").previousElementSibling.hidden = list.length < 2;
+        const alternatives = [...list.slice(1), ...products.filter(p => p.use === best.use && !list.includes(p))].slice(0, 2);
+        document.querySelector("#photo-boots").innerHTML = miniCards(alternatives);
+        document.querySelector("#photo-boots").previousElementSibling.hidden = alternatives.length === 0;
       }
       // Scripted "recognition": the demo photos are recognised by their file name, anything else defaults to a worn mid boot
       const guessFromName = name => {
