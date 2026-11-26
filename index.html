@@ -1562,6 +1562,17 @@
         applyToList(crit, "from your photo (simulated analysis)", `I've set filters for a ${t} boot${crit.membrane ? " with a waterproof membrane" : ""}. Tap × if that's wrong.`);
       });
 
+      // Hero image fallback: drawn landscape if the photo fails
+      const heroPhoto = document.querySelector(".hero-photo");
+      const showFallback = () => {
+        heroPhoto.hidden = true;
+        document.querySelector(".hero-scene svg").hidden = false;
+        document.querySelector(".hero-scene").style.setProperty("-webkit-mask-image", "none");
+        document.querySelector(".hero-scene").style.setProperty("mask-image", "none");
+      };
+      heroPhoto.addEventListener("error", showFallback);
+      if (heroPhoto.complete && heroPhoto.naturalWidth === 0) showFallback();
+
       // Scroll hero progress: one value drives all CSS phases
       const hero = document.querySelector("#hero");
       const clamp01 = v => Math.max(0, Math.min(1, v));
