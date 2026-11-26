@@ -687,6 +687,15 @@
     .sim-label { display: inline-block; margin: 14px 0 0; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-size: .76rem; font-weight: 700; }
     .verdict { margin: 14px 0 10px; }
     #photo-result .dialog-actions { margin-top: 16px; }
+    .sample-col { display: grid; gap: 6px; min-width: 0; }
+    .dl-link { color: var(--accent); font-size: .8rem; font-weight: 600; text-align: center; }
+    .mini-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pick-card { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: start; padding: 12px; border: 2px solid var(--accent); border-radius: 16px; background: var(--surface); }
+    .pick-card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: #f1efec; }
+    .pick-card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .pick-card .reasons { font-size: .86rem; }
+    .pick-eyebrow { margin: 0 0 2px; color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    @media (max-width: 420px) { .pick-card { grid-template-columns: 1fr; } .pick-card img { max-width: 200px; } }
     .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 50; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 12px; background: #1d3a46; color: #fff; font-weight: 600; box-shadow: var(--shadow); }
 
     @media (min-width: 560px) {
@@ -966,8 +975,14 @@
         <input id="photo-input" class="visually-hidden" type="file" accept="image/*">
         <p class="field-label">No photo at hand? Try a sample:</p>
         <div class="samples">
-          <button class="sample" type="button" data-src="img/test-old-boot-mid.jpg" data-type="mid" data-cond="worn"><img src="img/test-old-boot-mid.jpg" alt="Worn mid-cut hiking boot on a wooden floor"><span>Worn mid boot</span></button>
-          <button class="sample" type="button" data-src="img/test-old-boot-low.jpg" data-type="low" data-cond="leak"><img src="img/test-old-boot-low.jpg" alt="Old wet low hiking shoe with a cracked upper"><span>Leaking low shoe</span></button>
+          <div class="sample-col">
+            <button class="sample" type="button" data-src="img/test-old-boot-mid.jpg" data-type="mid" data-cond="worn"><img src="img/test-old-boot-mid.jpg" alt="Worn mid-cut hiking boot on a wooden floor"><span>Worn mid boot</span></button>
+            <a class="dl-link" href="img/test-old-boot-mid.jpg" download="my-old-boot-mid.jpg">Download to test the upload</a>
+          </div>
+          <div class="sample-col">
+            <button class="sample" type="button" data-src="img/test-old-boot-low.jpg" data-type="low" data-cond="leak"><img src="img/test-old-boot-low.jpg" alt="Old wet low hiking shoe with a cracked upper"><span>Leaking low shoe</span></button>
+            <a class="dl-link" href="img/test-old-boot-low.jpg" download="my-old-boot-low.jpg">Download to test the upload</a>
+          </div>
         </div>
       </div>
       <div id="photo-work" hidden>
@@ -992,7 +1007,9 @@
             <label><input type="radio" name="pcond" value="leak"><span>Leaking</span></label>
           </div>
           <p id="photo-verdict" class="verdict"></p>
-          <div id="photo-boots" class="mini-grid"></div>
+          <div id="photo-pick"></div>
+          <p class="field-label">Also a good fit</p>
+          <div id="photo-boots" class="mini-grid two"></div>
           <div class="dialog-actions">
             <button id="photo-apply" class="primary" type="button">Show similar boots in the list</button>
             <button id="photo-again" class="secondary" type="button">Try another photo</button>
@@ -1538,14 +1555,43 @@
           leak: "The upper is letting water in. We suggest a waterproof boot of the same type."
         };
         document.querySelector("#photo-verdict").textContent = `${t[0].toUpperCase() + t.slice(1)} boot · ${verdicts[c]}`;
-        document.querySelector("#photo-boots").innerHTML = miniCards(pick(crit));
+        const list = pick(crit, 3);
+        const best = list[0];
+        const typeNames = { low: "low", mid: "mid-cut", trek: "trekking", alpine: "alpine" };
+        const reasons = [`Same ${typeNames[t]} cut you're used to – made for ${useLabels[best.use].toLowerCase()}`];
+        if (best.membrane === "waterproof") reasons.push(c === "leak" ? "Waterproof membrane – keeps out the water your old pair let in" : "Waterproof membrane for wet trails and autumn tours");
+        else reasons.push("No membrane – breathable and quick to dry on warm days");
+        if (c === "worn") reasons.push("Fresh, deep lugs – grip on wet rock like on day one");
+        reasons.push(`${best.weight} g per boot · ${euro(best.price)}`);
+        document.querySelector("#photo-pick").innerHTML = `
+          <div class="pick-card">
+            <img src="${imgOf(best)}" alt="${best.name} hiking boot" width="800" height="800">
+            <div>
+              <p class="pick-eyebrow">Our pick for you</p>
+              <h3>${best.name}</h3>
+              <ul class="reasons">${reasons.map(r => `<li>${r}</li>`).join("")}</ul>
+            </div>
+          </div>`;
+        document.querySelector("#photo-boots").innerHTML = miniCards(list.slice(1));
+        document.querySelector("#photo-boots").previousElementSibling.hidden = list.length < 2;
       }
+      // Scripted "recognition": the demo photos are recognised by their file name, anything else defaults to a worn mid boot
+      const guessFromName = name => {
+        const n = name.toLowerCase();
+        let type = "mid", cond = "worn";
+        if (/low|halb|zustieg|approach/.test(n)) type = "low";
+        else if (/trek/.test(n)) type = "trek";
+        else if (/alpin|glacier|hochtour/.test(n)) type = "alpine";
+        if (/low|leak|wet|nass|crack|riss/.test(n)) cond = "leak";
+        else if (/light|neu|new/.test(n)) cond = "light";
+        return [type, cond];
+      };
       document.querySelectorAll("input[name=ptype], input[name=pcond]").forEach(r => r.addEventListener("change", updatePhoto));
       const handleFile = file => {
         if (!file || !file.type.startsWith("image/")) { showToast("Please choose an image file (JPG, PNG or HEIC)."); return; }
         if (objectUrl) URL.revokeObjectURL(objectUrl);
         objectUrl = URL.createObjectURL(file);
-        analyse(objectUrl, "mid", "worn");
+        analyse(objectUrl, ...guessFromName(file.name));
       };
       photoInput.addEventListener("change", () => handleFile(photoInput.files[0]));
       ["dragenter", "dragover"].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add("over"); }));
